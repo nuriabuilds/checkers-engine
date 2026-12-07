@@ -1,3 +1,10 @@
+# checkers-engine: English draughts in 3.5 KB.
+# Iterative-deepening negamax alpha-beta, fixed 10,000 nodes per move
+# (never a clock, so replays are identical), capture quiescence and a
+# transposition table. Eval: man 100, king 250, advancement, back-rank
+# guard, edge penalty, king centralisation, mobility proxy, and a term
+# that makes a material lead count more as pieces come off. Talks to the
+# env over HTTP: reads the position, sends one move per turn.
 import json,os,sys,urllib.request as u,urllib.error as e
 U=os.environ.get("MAKEFUN_ENV_URL") or sys.exit()
 F="abcdefgh"
