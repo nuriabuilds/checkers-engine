@@ -5,6 +5,8 @@
 # guard, edge penalty, king centralisation, mobility proxy, and a term
 # that makes a material lead count more as pieces come off. Talks to the
 # env over HTTP: reads the position, sends one move per turn.
+# Search is node-budgeted only: no wall clock, no randomness, so a trial
+# replays move for move.
 import json,os,sys,urllib.request as u,urllib.error as e
 U=os.environ.get("MAKEFUN_ENV_URL") or sys.exit()
 F="abcdefgh"
